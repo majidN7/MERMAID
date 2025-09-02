@@ -1,0 +1,99 @@
+flowchart LR
+  subgraph Frontends
+    F141763["rest-api\n(frontend-other)\n: ?"]
+    F819663["document-capture-system\n(frontend-other)\n: ?"]
+    F198636["electron-react-boilerplate\n(frontend-other)\n: ?"]
+    F991499["pdf-generator-service\n(frontend-other)\n: ?"]
+    F609317["portail-dfp\n(frontend-next)\n: 3000"]
+    F848011["s2a-framework\n(frontend-other)\n: ?"]
+    F735793["Clever-modeler-builder\n(frontend-other)\n: ?"]
+    F623812["clever-modeler\n(frontend-other)\n: ?"]
+    F324433["camunda-modeler-client\n(frontend-other)\n: ?"]
+    F485819["plugins\n(frontend-other)\n: ?"]
+    F903108["camunda-modeler-i18n-plugin\n(frontend-other)\n: ?"]
+    F846530["test-client\n(frontend-other)\n: ?"]
+    F354302["test-editor-events\n(frontend-other)\n: ?"]
+    F605087["test-lint-rules\n(frontend-other)\n: ?"]
+    F246198["bpmnlint-plugin-custom\n(frontend-other)\n: ?"]
+    F783979["test-tab\n(frontend-other)\n: ?"]
+    F818116["camunda-modeler-tooltip-plugin\n(frontend-other)\n: ?"]
+    F851065["snifop-web\n(frontend-angular)\n: 4200"]
+  end
+  subgraph Backend
+    GATEWAY(["API Gateway\napi-gateway\n:?"])
+    GATEWAY:::gw
+    S9701292["snifop-pdf\nspring-boot-starter-parent\n:?"]
+    S5909227["api-gateway\nspring-boot-starter-parent\n:?"]
+    S8497243["standalone-workers-cam7\nspring-boot-starter-parent\n:?"]
+    S8638042["snifop-document-client\nspring-boot-starter-parent\n:?"]
+    S7726432["snifop-document-parent\nsnifop-document-parent\n:?"]
+    S7726432["snifop-document-parent\nsnifop-document-parent\n:?"]
+    S7726432["snifop-document-parent\nsnifop-document-parent\n:?"]
+    S7726432["snifop-document-parent\nsnifop-document-parent\n:?"]
+    S7726432["snifop-document-parent\nsnifop-document-parent\n:?"]
+    S7726432["snifop-document-parent\nsnifop-document-parent\n:?"]
+    S6722458["snifop-cfa\nspring-boot-starter-parent\n:?"]
+    S7061489["snifop-messaging\nspring-boot-starter-parent\n:?"]
+    S1692282["snifop-connectors-client\nsnifop-connectors\n:?"]
+    S8260406["snifop-connectors-domain\nsnifop-connectors\n:?"]
+    S7330662["snifop-config\nspring-boot-starter-parent\n:?"]
+    S707020["snifop-collab\nspring-boot-starter-parent\n:?"]
+    S6102608["snifop-chatbot\nspring-boot-starter-parent\n:?"]
+    S758568["standalone-backend\nspring-boot-starter-parent\n:8080"]
+    S8431767["snifop-iam\nspring-boot-starter-parent\n:?"]
+    S1066985["snifop-requests\nspring-boot-starter-parent\n:?"]
+    S1307281["snifop-security\nspring-boot-starter-parent\n:?"]
+    S6143389["snifop-identity\nspring-boot-starter-parent\n:?"]
+    S4292043["snifop-efpp\nspring-boot-starter-parent\n:?"]
+    S5144307["snifop-referential\nspring-boot-starter-parent\n:?"]
+  end
+  subgraph Infra
+    MQ[("RabbitMQ\n: 5672")]
+    DB[(("Database"))]
+    CAM["Camunda 7\n(clever_workflow)"]
+  end
+  F141763 --> GATEWAY
+  F819663 --> GATEWAY
+  F198636 --> GATEWAY
+  F991499 --> GATEWAY
+  F609317 --> GATEWAY
+  F848011 --> GATEWAY
+  F735793 --> GATEWAY
+  F623812 --> GATEWAY
+  F324433 --> GATEWAY
+  F485819 --> GATEWAY
+  F903108 --> GATEWAY
+  F846530 --> GATEWAY
+  F354302 --> GATEWAY
+  F605087 --> GATEWAY
+  F246198 --> GATEWAY
+  F783979 --> GATEWAY
+  F818116 --> GATEWAY
+  F851065 --> GATEWAY
+  GATEWAY --> S9701292
+  GATEWAY --> S8497243
+  GATEWAY --> S8638042
+  GATEWAY --> S7726432
+  GATEWAY --> S7726432
+  GATEWAY --> S7726432
+  GATEWAY --> S7726432
+  GATEWAY --> S7726432
+  GATEWAY --> S7726432
+  GATEWAY --> S6722458
+  GATEWAY --> S7061489
+  GATEWAY --> S1692282
+  GATEWAY --> S8260406
+  GATEWAY --> S7330662
+  GATEWAY --> S707020
+  GATEWAY --> S6102608
+  GATEWAY --> S758568
+  GATEWAY --> S8431767
+  GATEWAY --> S1066985
+  GATEWAY --> S1307281
+  GATEWAY --> S6143389
+  GATEWAY --> S4292043
+  GATEWAY --> S5144307
+  S8497243 --> CAM
+  S7061489 <-->. MQ
+  S758568 --> CAM
+  classDef gw fill:#ffd,stroke:#333,stroke-width:2px;
